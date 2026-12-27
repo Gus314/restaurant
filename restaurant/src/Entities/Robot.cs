@@ -1,6 +1,6 @@
-public abstract class Robot : Entity
+public abstract class Robot : Ownable
 {
-    public Robot(Position position) : base(position)
+    public Robot(Position position, Player owner) : base(position, owner)
     {
     }
 }

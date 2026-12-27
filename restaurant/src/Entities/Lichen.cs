@@ -1,6 +1,6 @@
-public class Lichen : Entity
+public class Lichen : Ownable
 {
-    public Lichen(Position position) : base(position)
+    public Lichen(Position position, Player owner) : base(position, owner)
     {
     }
 

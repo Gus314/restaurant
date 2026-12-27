@@ -1,6 +1,6 @@
 public class Heavy : Robot
 {
-    public Heavy(Position position) : base(position)
+    public Heavy(Position position, Player owner) : base(position, owner)
     {
     }
 

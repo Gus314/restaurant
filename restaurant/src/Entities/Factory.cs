@@ -1,6 +1,6 @@
-public class Factory : Entity
+public class Factory : Ownable
 {
-    public Factory(Position position) : base(position)
+    public Factory(Position position, Player owner) : base(position, owner)
     {
     }
 

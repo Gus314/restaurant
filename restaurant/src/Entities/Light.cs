@@ -1,6 +1,6 @@
 public class Light : Robot
 {
-    public Light(Position position) : base(position)
+    public Light(Position position, Player owner) : base(position, owner)
     {
     }
 
