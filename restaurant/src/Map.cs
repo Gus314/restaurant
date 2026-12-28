@@ -2,8 +2,15 @@ public class Map
 {
     private Entity[,] grid;
 
-    private const int width = 48;
-    private const int height = 48;
+    public Entity GetEntity(Position pos)
+    {
+        if (pos.X < 0 || pos.X >= width || pos.Y < 0 || pos.Y >= height)
+            return null;
+        return grid[pos.X, pos.Y];
+    }
+
+    public const int width = 48;
+    public const int height = 48;
 
     public Map()
     {
@@ -23,5 +30,24 @@ public class Map
             }
             Console.WriteLine();
         }
+    }
+
+    public bool IsFree(Position pos)
+    {
+        return pos.X >= 0 && pos.X < width && pos.Y >= 0 && pos.Y < height && grid[pos.X, pos.Y] == null;
+    }
+
+    public bool PlaceEntity(Position pos, Entity entity)
+    {
+        if (!IsFree(pos))
+            return false;
+
+        grid[pos.X, pos.Y] = entity;
+
+        // Ensure positions remain in sync.
+        if (entity.Position != pos)
+            entity.Position = pos;
+
+        return true;
     }
 }

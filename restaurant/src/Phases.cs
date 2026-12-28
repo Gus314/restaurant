@@ -1,0 +1,1 @@
+public enum Phases { Bidding, Placing, Main }
