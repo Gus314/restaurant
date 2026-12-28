@@ -71,12 +71,14 @@ internal sealed class Game(TextReader input, TextWriter output)
         output.WriteLine($"Computer strategies for {player}:");
         output.WriteLine("1. Random");
         output.WriteLine("2. First available square");
-        var strategy = ReadChoice($"Choose a strategy for {player} (1 or 2): ", "1", "2");
+        output.WriteLine("3. Mini");
+        var strategy = ReadChoice($"Choose a strategy for {player} (1, 2 or 3): ", "1", "2", "3");
 
         return strategy switch
         {
             "1" => new RandomComputerMoveSelector(output),
             "2" => new FirstAvailableComputerMoveSelector(output),
+            "3" => new MiniMoveSelector(output),
             _ => null
         };
     }
