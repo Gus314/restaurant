@@ -1,0 +1,6 @@
+<Solution>
+  <Folder Name="/tests/">
+    <Project Path="tests/TicTacToe.Tests.csproj" />
+  </Folder>
+  <Project Path="restaurant/restaurant.csproj" />
+</Solution>
